@@ -33,8 +33,8 @@ app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 
-# Change this to your secret key (can be anything, it's for extra protection)
-app.secret_key = '1a2b3c4d5e'
+# Set SECRET_KEY in the environment. Without it, a random key is used until the app restarts.
+app.secret_key = os.environ.get('SECRET_KEY') or os.urandom(32)
 
 # Enter your database connection details below
 
